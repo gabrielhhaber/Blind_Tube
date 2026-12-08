@@ -1367,7 +1367,7 @@ class MainWindow(Dialog):
 
     def get_stream_url(self, video_url):
         cmd = [
-            "yt-dlp", "-g", "-f", "18", "--cookies", "cookies.txt", "-R", "5", "--extractor-args", "youtube:player_client=android",
+            "yt-dlp", "-g", "-f", "18", "--cookies", "cookies.txt", "-R", "5",
             f'{video_url}'
         ]
 
