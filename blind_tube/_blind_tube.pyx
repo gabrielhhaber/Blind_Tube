@@ -1120,7 +1120,7 @@ class MainWindow(Dialog):
                     wx.MessageBox(
                         f"Não foi possível abrir o link do vídeo no navegador padrão: {traceback.format_exc()}", "Erro ao abrir o vídeo", wx.OK | wx.ICON_ERROR, currentWindow)
 
-            if keyCode == ord("P"):
+            elif keyCode == ord("P"):
                 publishedAt = videoData["publishedAt"]
                 publishedAtString = dateToString(publishedAt)
                 speak(f"Publicado em {publishedAtString}")
