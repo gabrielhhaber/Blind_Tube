@@ -906,7 +906,7 @@ class MainWindow(Dialog):
         self.yttransc = YouTubeTranscriptApi()
         self.transcript = []
         self.currentLanguageCode = 0
-        self.currentVersion = "18/08/2026"
+        self.currentVersion = "13/12/2026"
         self.instanceChecker = wx.SingleInstanceChecker(self.appName)
         self.instanceData = instanceData
         if self.instanceData:
