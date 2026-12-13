@@ -1367,7 +1367,8 @@ class MainWindow(Dialog):
 
     def get_stream_url(self, video_url):
         cmd = [
-            "yt-dlp", "-g", "-f", "18", "--cookies", "cookies.txt", "-R", "5",
+            "yt-dlp", "-f", "18", "--cookies", "cookies.txt", "-R", "5",
+            "--print", "available_at=%(available_at|0)s", "--print", "urls",
             f'{video_url}'
         ]
 
@@ -1380,9 +1381,18 @@ class MainWindow(Dialog):
             return
         ytb_regex = re.compile(
             r"https://.+\.googlevideo\.com/videoplayback\?.+")
+        available_at = 0
+        stream_url = None
         for output in result.stdout.split("\n"):
-            if ytb_regex.match(output):
-                return ytb_regex.match(output).group()
+            if output.startswith("available_at="):
+                available_at = float(output.split("=", 1)[1])
+            elif not stream_url and ytb_regex.match(output):
+                stream_url = ytb_regex.match(output).group()
+        # O YouTube recusa o link (erro 403) antes do horário informado em available_at.
+        # No download o yt-dlp já faz essa espera sozinho; na reprodução direta, precisamos esperar aqui.
+        if stream_url:
+            time.sleep(max(0, available_at - time.time()))
+        return stream_url
 
     def on_download(self, event, videoTitle, video_id, currentWindow, listToFocus=None):
         videoTitle = fixChars(videoTitle)
@@ -1459,7 +1469,7 @@ class MainWindow(Dialog):
 
     def start_ytdl_download(self, url, file_path, format, video_data, download_dial, downloading_dial, download_progress, single=True, list_to_focus=None):
         cmd = [
-            "yt-dlp", "-f", "18", "--cookies", "cookies.txt", "--no-mtime", "--windows-filenames", "--extractor-args", "youtube:player_client=android",
+            "yt-dlp", "-f", "18", "--cookies", "cookies.txt", "--no-mtime", "--windows-filenames",
             "-o", file_path, url
         ]
 
