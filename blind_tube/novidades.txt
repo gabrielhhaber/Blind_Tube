@@ -1,5 +1,14 @@
 Novidades das atualizações do Blind Tube
 
+Versão 13/12/2026:
+Esta atualização corrige a reprodução de vídeos com o Yt-dlp e Bass, atualiza o sistema de tradução de comentários e respostas para usar o Mymemory e corrige a abertura do navegador com Ctrl+Enter.
+A reprodução de vídeos pelo Yt-dlp foi corrigida. Para isso, foram necessárias duas alterações:
+1. O player do YouTube utilizado voltou a ser o player padrão escolhido pelo Yt-dlp, deixando de forçar o player do Android, que se tornou indisponível após atualizações na plataforma.
+2. Após obter o link do stream do vídeo pelo Yt-dlp, o Blind Tube agora espera alguns segundos até que o stream esteja disponível para download e carregamento antes de enviá-lo ao Sound_Lib / Bass. Após as últimas atualizações da plataforma, o YouTube começou a retornar um erro 403 quando o stream é aberto sem esperar.
+Como o player do Android ficou indisponível para acesso e carregava os vídeos muito mais rápido, os vídeos podem demorar muito mais para carregar nessa nova versão do programa. A espera adicional de alguns segundos exigida pelo YouTube antes de abrir o vídeo também contribui para esse sintoma.
+O sistema de tradução de comentários e respostas foi atualizado para utilizar o serviço Mymemory no lugar do Google Translate, após atualizações na plataforma terem impedido o funcionamento da tradução com um erro 429.
+Corrigido um problema em que, em casos específicos e raros, o atalho ctrl+enter poderia tentar carregar o vídeo internamente enquanto abria o navegador ao mesmo tempo. Isso podia ocorrer se o ctrl era solto muito cedo após o pressionamento da tecla enter.
+
 Versão 18/08/2026:
 Esta é uma atualização de hotfix emergencial lançada para corrigir um problema com a ferramenta Yt-dlp, que impedia completamente o download e a reprodução dos vídeos no programa.
 Uma grande atualização focada em recursos e correções começou a ser preparada, podendo levar mais algum tempo para ser lançada. A nova versão de hoje ainda foi totalmente baseada no código da versão anterior, lançada em janeiro de 2026, e é focada apenas na correção de bugs críticos e manutenção básica.
