@@ -2,6 +2,8 @@ build/
 build_cythonize/
 blind_tube/build/
 blind_tube/dist/
+blind_tube/data/
+blind_tube/blind_tube.ini
 blind_tube/token.json
 blind_tube/credentials.json
 blind_tube/deno.exe
