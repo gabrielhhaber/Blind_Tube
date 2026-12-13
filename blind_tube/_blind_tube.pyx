@@ -24,9 +24,10 @@ import traceback
 import time
 import pyperclip
 import feedparser
-from deep_translator import GoogleTranslator
+from deep_translator import MyMemoryTranslator
 from configparser import ConfigParser
 import textwrap
+import html
 import requests
 from zipfile import ZipFile
 from datetime import datetime
@@ -44,7 +45,22 @@ from googleapiclient.errors import HttpError
 
 winVersion = platform.release()
 screenReader = outputs.auto.Auto()
-translator = GoogleTranslator(source="auto", target="pt")
+translator = MyMemoryTranslator(source="english us", target="portuguese brazil")
+# A biblioteca não oferece a opção de detectar o idioma, mas o serviço MyMemory aceita "Autodetect".
+translator._source = "Autodetect"
+
+
+def translateText(text):
+    translatedParts = []
+    # O MyMemory aceita menos de 500 caracteres por vez
+    for part in textwrap.wrap(text, 499):
+        translatedPart = translator.translate(part)
+        if "MYMEMORY WARNING" in translatedPart:
+            raise Exception("Cota diária de tradução esgotada")
+        translatedParts.append(html.unescape(translatedPart))
+    return " ".join(translatedParts)
+
+
 os.chdir(os.path.dirname(sys.argv[0]) if os.path.dirname(
     sys.argv[0]) else os.getcwd())
 try:
@@ -2660,7 +2676,7 @@ class MainWindow(Dialog):
 
                     def translateComment(text):
                         try:
-                            translatedText = translator.translate(text)
+                            translatedText = translateText(text)
                         except Exception:
                             speak("Não foi possível traduzir o comentário")
                         else:
@@ -2668,7 +2684,7 @@ class MainWindow(Dialog):
 
                     def translateReply(text):
                         try:
-                            translatedText = translator.translate(text)
+                            translatedText = translateText(text)
                         except Exception:
                             speak("Não foi possível traduzir a resposta")
                         else:
